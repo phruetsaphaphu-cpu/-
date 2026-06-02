@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ควิซเกมคณิตศาสตร์ ป.4: พิชิตมหานครตัวเลข 1,000,000</title>
+    <!-- Tailwind CSS for UI Layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Friendly Thai Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: radial-gradient(circle, #2e1065 0%, #0f052d 100%);
+            touch-action: manipulation;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .neon-text-green {
+            text-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
+        }
+        .neon-text-purple {
+            text-shadow: 0 0 15px rgba(168, 85, 247, 0.8);
+        }
+        /* Custom scrollbar for rationale details */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+        /* Pulse Animation for active path node */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.5; }
+            100% { transform: scale(0.95); opacity: 1; }
+        }
+        .active-node {
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white overflow-x-hidden flex flex-col justify-between">
+
+    <!-- Top Game Navbar -->
+    <header class="w-full py-4 px-4 md:px-6 glass-panel flex flex-col sm:flex-row justify-between items-center gap-3 z-10">
+        <div class="flex items-center gap-3">
+            <span class="text-3xl">🏰</span>
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-pink-500">มหานครตัวเลข 1,000,000</h1>
+                <p class="text-xs text-purple-200">เกมคณิตศาสตร์ ป.4 เรื่องการบวกเลขแบบเรียนสนุก</p>
+            </div>
+        </div>
+        <!-- Multi-Functional Action buttons in Header -->
+        <div class="flex items-center gap-2 md:gap-3">
+            <button onclick="toggleNumeralStyle()" id="btn-numeral" class="bg-indigo-800 hover:bg-indigo-700 text-white p-2 md:p-2.5 px-3 md:px-4 rounded-full transition-all shadow-lg active:scale-95 text-xs md:text-sm font-semibold flex items-center gap-1">
+                🇹🇭 เลขไทย: ปิด
+            </button>
+            <button onclick="toggleMusic()" id="btn-sound" class="bg-purple-800 hover:bg-purple-700 text-white p-2 md:p-2.5 px-3 md:px-4 rounded-full transition-all shadow-lg active:scale-95 text-xs md:text-sm font-semibold">
+                🔊 เสียงคำสั่ง
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-4">
+        
+        <!-- Screen 1: Start Screen & Character Selection -->
+        <div id="screen-start" class="w-full max-w-2xl glass-panel rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden transition-all duration-500 transform scale-100">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-pink-500 opacity-20 blur-3xl rounded-full"></div>
+            <div class="absolute bottom-0 left-0 w-32 h-32 bg-purple-500 opacity-20 blur-3xl rounded-full"></div>
+
+            <div class="text-center mb-6">
+                <span class="text-6xl animate-bounce inline-block mb-3">🎒🧙✨</span>
+                <h2 class="text-2xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-400 to-orange-500 mb-2 uppercase tracking-wide">
+                    ภารกิจพิชิตดินแดนแสนล้าน
+                </h2>
+                <p class="text-purple-200 text-sm md:text-base">ยินดีต้อนรับนักผจญภัยตัวน้อย! กรอกชื่อของคุณและเลือกฮีโร่คู่ใจเพื่อเริ่มต้นการเดินทางคณิตศาสตร์กันเถอะ</p>
+            </div>
+
+            <!-- Student Name Input Section -->
+            <div class="mb-6 bg-purple-950/40 p-4 rounded-2xl border border-purple-500/30">
+                <label for="student-name-input" class="block text-sm font-semibold text-amber-300 mb-2 flex items-center gap-1">
+                    ✏️ ชื่อของนักเรียน (เพื่อพิมพ์ในใบประกาศ):
+                </label>
+                <input type="text" id="student-name-input" placeholder="พิมพ์ชื่อเล่น หรือ ชื่อจริงของคุณที่นี่..." class="w-full bg-slate-900 border-2 border-indigo-500/40 focus:border-emerald-400 focus:outline-none rounded-xl px-4 py-2.5 text-white font-medium placeholder-gray-500 transition-all text-sm md:text-base">
+                <p id="name-error-msg" class="text-rose-400 text-xs mt-1.5 hidden flex items-center gap-1">⚠️ กรุณากรอกชื่อก่อนเริ่มออกเดินทางนะจ๊ะผู้กล้า!</p>
+            </div>
+
+            <!-- Character Selection Grid -->
+            <div class="mb-8">
+                <h3 class="text-base md:text-lg font-semibold text-amber-300 mb-4 text-center">🛡️ เลือกอาชีพฮีโร่ของคุณ</h3>
+                <div class="grid grid-cols-3 gap-3 md:gap-4">
+                    <div onclick="selectCharacter('knight', '🛡️ อัศวินผู้กล้า')" id="char-knight" class="cursor-pointer border-2 border-purple-500 bg-purple-950/40 hover:bg-purple-900/50 rounded-2xl p-3 md:p-4 text-center transition-all transform hover:-translate-y-1 shadow-lg flex flex-col items-center">
+                        <span class="text-4xl md:text-5xl mb-2">⚔️</span>
+                        <span class="font-bold text-xs md:text-base">อัศวินผู้กล้า</span>
+                        <span class="text-[10px] md:text-xs text-green-300 mt-1">สายบู๊สู้ตาย</span>
+                    </div>
+                    <div onclick="selectCharacter('wizard', '🧙 จอมเวทย์จิ๋ว')" id="char-wizard" class="cursor-pointer border-2 border-transparent bg-purple-950/40 hover:bg-purple-900/50 rounded-2xl p-3 md:p-4 text-center transition-all transform hover:-translate-y-1 shadow-lg flex flex-col items-center">
+                        <span class="text-4xl md:text-5xl mb-2">🧙</span>
+                        <span class="font-bold text-xs md:text-base">จอมเวทย์จิ๋ว</span>
+                        <span class="text-[10px] md:text-xs text-purple-300 mt-1">คิดเลขไวเวทมนตร์</span>
+                    </div>
+                    <div onclick="selectCharacter('unicorn', '🦄 ยูนิคอร์นพาสเทล')" id="char-unicorn" class="cursor-pointer border-2 border-transparent bg-purple-950/40 hover:bg-purple-900/50 rounded-2xl p-3 md:p-4 text-center transition-all transform hover:-translate-y-1 shadow-lg flex flex-col items-center">
+                        <span class="text-4xl md:text-5xl mb-2">🦄</span>
+                        <span class="font-bold text-xs md:text-base">ยูนิคอร์นพาสเทล</span>
+                        <span class="text-[10px] md:text-xs text-pink-300 mt-1">สายเดินทางสายรุ้ง</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button onclick="startGame()" class="w-full md:w-2/3 py-3 md:py-4 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-purple-950 text-lg md:text-xl font-bold rounded-2xl shadow-xl hover:shadow-emerald-500/20 transform hover:scale-105 transition-all duration-300">
+                    🚀 เริ่มต้นการผจญภัย
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 2: Main Game screen -->
+        <div id="screen-game" class="hidden w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- Left Side: Game Map, Stats, and Question (7 columns) -->
+            <div class="lg:col-span-7 flex flex-col gap-6">
+                
+                <!-- Adventure Map & Stats -->
+                <div class="glass-panel rounded-3xl p-4 md:p-6 shadow-xl relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-4">
+                    <!-- Progress Map Node Indicator -->
+                    <div class="flex items-center gap-2">
+                        <span id="player-avatar" class="text-3xl md:text-4xl">⚔️</span>
+                        <div>
+                            <div class="text-[11px] text-purple-200">นักเรียนผู้กล้า: <span id="player-name" class="font-bold text-amber-300">อัศวินผู้กล้า</span></div>
+                            <div class="flex items-center gap-1 mt-0.5">
+                                <span class="text-xs bg-purple-700 px-2 py-0.5 rounded-full font-semibold">ด่านที่ <span id="current-question-num">1</span>/20</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Track -->
+                    <div class="flex items-center gap-1 bg-black/30 p-2 rounded-2xl overflow-x-auto w-full md:max-w-md max-w-xs scrollbar">
+                        <!-- Path nodes are generated dynamically here -->
+                        <div id="map-nodes" class="flex gap-1.5 pb-1"></div>
+                    </div>
+
+                    <!-- Heart HP Container -->
+                    <div class="flex items-center gap-1 bg-red-950/40 px-3 py-1.5 rounded-2xl border border-red-500/20">
+                        <span class="text-xs font-semibold text-red-300 mr-1">พลังชีวิต:</span>
+                        <div id="hearts-container" class="flex gap-1 text-base md:text-lg">
+                            ❤️❤️❤️🖤🖤
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Quiz Board -->
+                <div class="glass-panel rounded-3xl p-5 md:p-8 shadow-xl flex-grow flex flex-col justify-between min-h-[380px]">
+                    <!-- Question Header & Formula -->
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span id="label-grade" class="text-[10px] md:text-xs text-amber-300 bg-amber-950/50 border border-amber-500/30 px-3 py-1 rounded-full uppercase tracking-widest font-semibold">
+                                โจทย์คณิตศาสตร์ระดับ ป.4
+                            </span>
+                            <button onclick="showHint()" class="text-xs text-sky-300 hover:text-sky-200 flex items-center gap-1 bg-sky-950/50 px-3 py-1 rounded-full border border-sky-500/30 transition-all">
+                                💡 ขอคำใบ้
+                            </button>
+                        </div>
+                        
+                        <!-- Mathematical Formula Space -->
+                        <div class="bg-black/30 p-5 md:p-6 rounded-2xl text-center mb-5 border border-purple-500/20 min-h-[120px] flex items-center justify-center">
+                            <h3 id="question-text" class="text-lg md:text-2xl font-bold tracking-wide leading-relaxed text-indigo-100">
+                                กำลังดึงข้อมูลคำถาม...
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!-- Answers Options Grid -->
+                    <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                        <!-- Options generated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Chalk/Scratchboard Drawing Area (5 columns) -->
+            <div class="lg:col-span-5 flex flex-col">
+                <div class="glass-panel rounded-3xl p-5 md:p-6 shadow-xl flex flex-col h-full min-h-[420px]">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl">✏️</span>
+                            <h3 class="text-base md:text-lg font-bold text-purple-200">กระดานทดเลขเวทมนตร์</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="setScratchTool('draw')" id="tool-draw" class="bg-emerald-500 text-purple-950 hover:bg-emerald-400 p-1.5 px-2.5 rounded-xl text-xs font-bold transition-all active:scale-95 shadow-md flex items-center gap-1 border-2 border-white">
+                                🖊️ ดินสอ
+                            </button>
+                            <button onclick="setScratchTool('erase')" id="tool-erase" class="bg-purple-800 text-white hover:bg-purple-700 p-1.5 px-2.5 rounded-xl text-xs font-bold transition-all active:scale-95 shadow-md flex items-center gap-1">
+                                🧼 ยางลบ
+                            </button>
+                            <button onclick="clearScratchpad()" class="bg-rose-600/80 text-white hover:bg-rose-500 p-1.5 px-2.5 rounded-xl text-xs font-bold transition-all active:scale-95 shadow-md">
+                                🗑️ ล้างหน้าจอ
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Visual Canvas for writing calculations directly -->
+                    <div class="relative flex-grow bg-slate-900 border-2 border-indigo-500/30 rounded-2xl overflow-hidden cursor-crosshair min-h-[250px] shadow-inner">
+                        <canvas id="scratchpad-canvas" class="absolute inset-0 w-full h-full"></canvas>
+                        <div id="canvas-hint" class="absolute bottom-2 right-2 pointer-events-none bg-black/60 px-2 py-1 rounded-md text-[10px] text-gray-400">
+                            เขียนสูตรทดบนนี้ด้วยเมาส์หรือสัมผัสหน้าจอได้เลย!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Pop-up Modal: Feedback (Correct/Incorrect/Hint) -->
+        <div id="modal-feedback" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+            <div class="w-full max-w-xl glass-panel border-2 rounded-3xl p-6 md:p-8 shadow-2xl transform scale-95 transition-all duration-300">
+                <div class="text-center mb-5">
+                    <span id="feedback-icon" class="text-6xl md:text-7xl block mb-2">🎉</span>
+                    <h3 id="feedback-title" class="text-2xl md:text-3xl font-extrabold tracking-wide">ถูกต้องนะคร้าบ!</h3>
+                </div>
+
+                <!-- Explanation Area -->
+                <div class="bg-black/40 p-4 md:p-5 rounded-2xl border border-white/10 mb-6 max-h-[180px] overflow-y-auto scrollbar">
+                    <p class="text-xs font-semibold text-amber-400 mb-1">คำอธิบายไขปริศนา:</p>
+                    <p id="feedback-rational" class="text-sm text-gray-200 leading-relaxed whitespace-pre-line">
+                        ยินดีด้วย! คุณเก่งการบวกเลขมาก ด่านต่อไปรอท้าทายฝีมือคุณอยู่!
+                    </p>
+                </div>
+
+                <div class="flex gap-4">
+                    <button id="btn-feedback-action" onclick="closeFeedbackModal()" class="w-full py-3.5 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-purple-950 text-base md:text-lg font-bold rounded-2xl shadow-xl transition-all duration-300 active:scale-95">
+                        ก้าวไปด่านต่อไป 🚀
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pop-up Modal: Game Hint -->
+        <div id="modal-hint" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+            <div class="w-full max-w-md glass-panel border border-sky-500/30 rounded-3xl p-6 shadow-2xl">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-3xl">💡</span>
+                    <h3 class="text-xl font-bold text-sky-300">คัมภีร์เวทมนตร์ (คำใบ้)</h3>
+                </div>
+                <p id="hint-text" class="text-sm text-sky-100 leading-relaxed mb-6 bg-slate-900/60 p-4 rounded-xl border border-sky-900/50">
+                    ลองตั้งหลักหน่วยให้ตรงกัน แล้วเริ่มบวกจากทางขวาสุดก่อนนะ!
+                </p>
+                <button onclick="closeHint()" class="w-full py-3 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl transition-all">
+                    เข้าใจแล้ว ลุยต่อ!
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 3: Game Over Screen -->
+        <div id="screen-gameover" class="hidden w-full max-w-md glass-panel rounded-3xl p-6 md:p-8 text-center shadow-2xl border border-red-500/30">
+            <span class="text-7xl block mb-4">💀</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-red-500 mb-2">ภารกิจล้มเหลว!</h2>
+            <p class="text-sm text-gray-300 mb-6">ผู้กล้าพลังชีวิตหมดลงแล้ว แต่ไม่ต้องห่วง! นักคณิตศาสตร์ผู้ยิ่งใหญ่ย่อมเติบโตมาจากความล้มเหลว ลองกลับไปฝึกฝนและท้าทายด่านใหม่อีกรอบนะ!</p>
+            
+            <!-- คะแนนสรุปสำหรับกรณีเล่นไม่ผ่าน -->
+            <div class="bg-black/30 border border-red-500/20 p-4 rounded-2xl mb-8 flex justify-around">
+                <div>
+                    <span class="text-xs text-gray-400 block">ตอบถูกทั้งหมด</span>
+                    <span id="gameover-correct" class="text-xl md:text-2xl font-bold text-red-400">0/20</span>
+                </div>
+                <div class="border-l border-white/10"></div>
+                <div>
+                    <span class="text-xs text-gray-400 block">เล่นถึงด่านที่</span>
+                    <span id="gameover-reached" class="text-xl md:text-2xl font-bold text-orange-400">1/20</span>
+                </div>
+            </div>
+
+            <button onclick="restartGame()" class="w-full py-4 bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-400 hover:to-orange-400 text-white font-bold text-lg rounded-2xl shadow-xl active:scale-95 transition-all">
+                🔄 ฟื้นคืนชีพและเล่นใหม่
+            </button>
+        </div>
+
+        <!-- Screen 4: Victory / Finished Screen -->
+        <div id="screen-victory" class="hidden w-full max-w-lg glass-panel rounded-3xl p-6 md:p-8 text-center shadow-2xl border border-yellow-500/30 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-yellow-500/10 via-transparent to-transparent pointer-events-none"></div>
+
+            <span class="text-7xl md:text-8xl block mb-4 animate-bounce">👑👑👑</span>
+            
+            <!-- เกียรติบัตรจำลองแสดงชื่อนักเรียน -->
+            <div class="bg-amber-950/40 border-2 border-yellow-500/50 p-6 rounded-2xl mb-6 shadow-inner relative">
+                <span class="text-[10px] text-yellow-400 uppercase tracking-widest block font-bold mb-1">👑 มหานครตัวเลขขอจารึกชื่อผู้กล้า 👑</span>
+                <h3 id="victory-student-title" class="text-xl md:text-2xl font-extrabold text-white mb-2">
+                     ยินดีต้อนรับท่านมหาเทพคณิตศาสตร์
+                </h3>
+                <h2 id="victory-title" class="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-amber-500 mb-2">
+                    ผู้พิชิตดินแดนแสนล้าน!
+                </h2>
+                <p id="victory-sub" class="text-green-300 font-semibold text-sm">คุณคือปรมาจารย์การบวกเลขระดับสากล ปลดล็อกประตูเมืองได้สำเร็จ!</p>
+            </div>
+
+            <!-- Star rating system -->
+            <div id="stars-container" class="text-4xl md:text-5xl flex justify-center gap-2 mb-6">
+                ⭐⭐⭐
+            </div>
+
+            <div class="bg-black/30 border border-white/10 p-4 rounded-2xl mb-8 flex justify-around">
+                <div>
+                    <span class="text-xs text-gray-400 block">ตอบถูกทั้งหมด</span>
+                    <span id="finish-correct" class="text-xl md:text-2xl font-bold text-green-400">20/20</span>
+                </div>
+                <div class="border-l border-white/10"></div>
+                <div>
+                    <span class="text-xs text-gray-400 block">พลังชีวิตที่เหลือ</span>
+                    <span id="finish-hearts" class="text-xl md:text-2xl font-bold text-red-400">❤️❤️❤️</span>
+                </div>
+            </div>
+
+            <button onclick="restartGame()" class="w-full py-4 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-purple-950 font-bold text-lg rounded-2xl shadow-xl transition-all">
+                🎮 เล่นใหม่อีกครั้ง
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer of the page -->
+    <footer class="w-full py-3 px-6 glass-panel text-center text-xs text-purple-300">
+        สร้างสรรค์อย่างตั้งใจสำหรับเด็กไทยทุกคน สอดคล้องกับหลักสูตรกระทรวงศึกษาธิการ 🇹🇭
+    </footer>
+
+    <script>
+        /* -----------------------------------------
+           1. DATABASE OF MATHEMATICS QUESTIONS (20 items)
+           ----------------------------------------- */
+        const QUESTIONS_DB = [
+            {
+                question: "ผลบวกของ 432,150 + 215,723 มีค่าเท่ากับเท่าใด",
+                options: ["647,873", "647,870", "647,853", "647,973"],
+                correctIndex: 0,
+                hint: "ลองตั้งหลักให้ตรงกันแล้วเริ่มบวกจากหลักหน่วย (ขวาสุด) ไปทางซ้ายทีละหลักโดยไม่มีการทดเลขดูนะจ๊ะ",
+                rational: "คิดวิเคราะห์:\n  432,150\n+ 215,723\n-----------\n= 647,873\nสังเกตว่าแต่ละหลักเมื่อบวกกันแล้วจะได้ผลลัพธ์ลงตัวพอดีไม่มีตัวทด (0+3=3, 5+2=7, 1+7=8, 2+5=7, 3+1=4, 4+2=6)"
+            },
+            {
+                question: "หาผลบวกของ 567,890 + 24,110",
+                options: ["581,000", "591,000", "592,000", "592,900"],
+                correctIndex: 2,
+                hint: "เมื่อผลบวกในหลักใดได้ตั้งแต่ 10 ขึ้นไป อย่าลืมบวกตัวทดไปที่หลักทางซ้ายมือที่สูงกว่านะ",
+                rational: "คิดวิเคราะห์:\n  567,890\n+  24,110\n-----------\n= 592,000\nมีการทดเลขต่อเนื่องจากหลักสิบ หลักร้อย หลักพัน และหลักหมื่นอย่างเป็นระบบ!"
+            },
+            {
+                question: "ถ้า A = 350,000 และ B = 480,000 แล้ว A + B มีค่าเท่าใด",
+                options: ["730,000", "820,000", "83,000", "830,000"],
+                correctIndex: 3,
+                hint: "ลองนำ 35 หมื่น มารวมกับ 48 หมื่นดูค่ะ อย่าลืมตัวทดนะคะ",
+                rational: "คิดวิเคราะห์:\n  350,000 + 480,000\n= 830,000\nคิดง่ายๆ โดยการนำ 350 + 480 = 830 แล้วเติมเลขศูนย์ของหลักพัน หลักร้อย หลักสิบ หลักหน่วย อีกสี่ตัวตามเดิม"
+            },
+            {
+                question: "จำนวนในข้อใดที่บวกกับ 125,000 แล้วได้ผลลัพธ์เท่ากับ 400,000",
+                options: ["275,000", "375,000", "285,000", "325,000"],
+                correctIndex: 0,
+                hint: "เราสามารถหาจำนวนนี้ได้โดยการนำผลลัพธ์ (400,000) ตั้ง แล้วลบออกด้วยจำนวนที่มีอยู่ (125,000)",
+                rational: "คิดวิเคราะห์: ใช้วิธีหาตัวไม่ทราบค่าจากการลบ:\n  400,000 - 125,000\n= 275,000\nตรวจคำตอบ: 125,000 + 275,000 = 400,000 ถูกต้องสมบูรณ์!"
+            },
+            {
+                question: "ฟาร์มแห่งหนึ่งมีไก่ 145,600 ตัว ซื้อมาเพิ่มอีก 82,450 ตัว รวมมีไก่ทั้งหมดกี่ตัว",
+                options: ["227,050 ตัว", "228,050 ตัว", "228,000 ตัว", "970,500 ตัว"],
+                correctIndex: 1,
+                hint: "คำว่า 'ซื้อมาเพิ่มอีก' และ 'รวมมีทั้งหมด' บ่งบอกถึงการดำเนินการบวกด้วยจำนวนจริงสองกลุ่ม",
+                rational: "คิดวิเคราะห์:\nนำตัวเลขมาบวกกัน: 145,600 + 82,450\n= 228,050 ตัว\nระวัง! เมื่อตั้งหลักต้องจัดวาง 82,450 ให้หลักตรงกับ 145,600 (หลักหมื่นตรงกัน ไม่ใช่หลักแสน)"
+            },
+            {
+                question: "พิจารณาประโยคสัญลักษณ์: [ ] - 234,000 = 512,000 จำนวนใน [ ] คือข้อใด",
+                options: ["278,000", "746,000", "748,000", "846,000"],
+                correctIndex: 1,
+                hint: "ตัวตั้งที่ถูกลบออกไปแล้วยังเหลือตั้ง 512,000 แสดงว่าตัวตั้งดั้งเดิมก่อนโดนลบต้องมีค่ามากที่สุด ให้นำสองค่ามารวมกัน",
+                rational: "คิดวิเคราะห์: จากความสัมพันธ์ของการบวกและการลบ ตัวตั้ง [ ]\n= ผลลัพธ์ + ตัวลบ\n= 512,000 + 234,000\n= 746,000"
+            },
+            {
+                question: "เดือนแรกผลิตน้ำดื่มได้ 385,900 ขวด เดือนที่สองผลิตได้มากกว่าเดือนแรก 42,100 ขวด เดือนที่สองผลิตได้กี่ขวด",
+                options: ["428,000 ขวด", "343,800 ขวด", "427,000 ขวด", "418,000 ขวด"],
+                correctIndex: 0,
+                hint: "เดือนที่สองผลิตได้ 'มากกว่า' เดือนแรก ดังนั้นผลลัพธ์ที่ได้จะต้องมากกว่า 385,900 สรุปคือใช้วิธีบวก",
+                rational: "คิดวิเคราะห์:\nจำนวนขวดเดือนที่สอง = 385,900 + 42,100\n= 428,000 ขวด\nสังเกตว่ามีการทด 1 ในหลักพัน (5+2 ได้ 7 ทดอีก 1 เป็น 8) และมีการทดในหลักร้อยและหลักหมื่นด้วย"
+            },
+            {
+                question: "ผลรวมของจำนวนที่มากที่สุดและน้อยที่สุดในกลุ่มนี้คือเท่าใด: {120,500, 450,000, 85,300, 305,200}",
+                options: ["570,500", "205,800", "425,700", "535,300"],
+                correctIndex: 3,
+                hint: "หาตัวที่มากที่สุดและตัวที่น้อยที่สุดออกมาก่อน จากนั้นจับสองจำนวนนั้นตั้งบวกกันเลย",
+                rational: "คิดวิเคราะห์:\n- จำนวนที่มากที่สุดในกลุ่มคือ 450,000\n- จำนวนที่น้อยที่สุดคือ 85,300\nรวมกันได้ = 450,000 + 85,300\n= 535,300"
+            },
+            {
+                question: "การประมาณค่าผลบวกของ 241,000 + 539,000 โดยปัดเศษเป็นจำนวนเต็มแสนที่ใกล้เคียงที่สุด จะได้ประมาณเท่าใด",
+                options: ["700,000", "800,000", "780,000", "750,000"],
+                correctIndex: 1,
+                hint: "ให้บวกกันให้เสร็จก่อน แล้วพิจารณาค่าผลลัพธ์ว่าหลักหมื่นเป็นเท่าใด หากมากกว่า 5 ให้ปัดขึ้น",
+                rational: "คิดวิเคราะห์:\nบวกค่าจริง: 241,000 + 539,000 = 780,000\nเมื่อประมาณค่าเป็นจำนวนเต็มแสนของ 780,000 พิจารณาหลักหมื่นคือเลข 8 (ซึ่งตั้งแต่ 5 ขึ้นไป) จึงปัดขึ้นเป็น 800,000"
+            },
+            {
+                question: "บริษัทแห่งหนึ่งมียอดขายไตรมาสแรก 523,400 บาท และไตรมาสที่สอง 476,600 บาท รวมสองไตรมาสบริษัทมียอดขายกี่บาท",
+                options: ["1,000,000 บาท", "990,000 บาท", "900,000 บาท", "1,000,100 บาท"],
+                correctIndex: 0,
+                hint: "หลักแต่ละหลักเมื่อบวกกันแล้วจะส่งผลการทดต่อๆ กันไปเสมือนโดมิโน่ ไปจนจบที่หลักล้านเลยนะ!",
+                rational: "คิดวิเคราะห์:\n  523,400\n+ 476,600\n------------\n= 1,000,000 บาทพอดีเด๊ะ! ยอดเยี่ยมมาก"
+            },
+            {
+                question: "ผลรวมของ 712,300 + 154,600 มีค่าเท่าใด",
+                options: ["866,900", "865,900", "856,900", "966,900"],
+                correctIndex: 0,
+                hint: "บวกเลขหลักร้อย 3+6 และหลักแสน 7+1 ให้ดี ไม่มีตัวทดในหลักเหล่านี้เลยจ้า",
+                rational: "คิดวิเคราะห์:\n  712,300\n+ 154,600\n-----------\n= 866,900\nบวกเรียงจากหลักหน่วยไปหลักแสนตรงๆ โดยไม่มีตัวทดเลย"
+            },
+            {
+                question: "มีเงินเก็บ 620,000 บาท คุณพ่อให้อีก 230,000 บาท รวมมีเงินทั้งหมดเท่าใด",
+                options: ["840,000 บาท", "850,000 บาท", "950,000 บาท", "850,050 บาท"],
+                correctIndex: 1,
+                hint: "คำว่า 'พ่อให้อีก' และ 'รวมมีทั้งหมด' ใช้วิธีบวก นำ 62 หมื่น มารวมกับ 23 หมื่น",
+                rational: "คิดวิเคราะห์:\n  620,000 + 230,000\n= 850,000 บาท\nคิดง่ายๆ 62 + 23 = 85 แล้วเติมศูนย์ 4 ตัวด้านหลัง"
+            },
+            {
+                question: "หาผลรวมของ 345,123 + 454,877",
+                options: ["800,000", "799,000", "800,100", "700,000"],
+                correctIndex: 0,
+                hint: "สังเกตความสัมพันธ์ของเศษท้าย 123 + 877 จะได้ตัวเลขที่ลงท้ายด้วย 000 พอดีเลยนะ",
+                rational: "คิดวิเคราะห์:\n  345,123\n+ 454,877\n-----------\n= 800,000\nมีการทดเป็นทอดๆ: 3+7=10 ทด 1, 2+7+1=10 ทด 1, 1+8+1=10 ทด 1 ไปเรื่อยๆ จนถึงหลักแสน"
+            },
+            {
+                question: "โรงเรียนประถมสองแห่ง มีนักเรียน 123,450 คน และ 98,760 คน ตามลำดับ สองโรงเรียนนี้มีนักเรียนรวมกันกี่คน",
+                options: ["221,210 คน", "222,210 คน", "212,210 คน", "222,110 คน"],
+                correctIndex: 1,
+                hint: "ตั้งหลักหน่วยให้ตรงกัน ระวังหลักหมื่นของโรงเรียนที่สอง (9) ต้องตรงกับหลักหมื่นของโรงเรียนแรก (2)",
+                rational: "คิดวิเคราะห์:\n  123,450\n+  98,760\n-----------\n= 222,210 คน\nมีการทดจากหลักร้อย (4+7+1=12 ทด 1) และหลักพัน (3+8+1=12 ทด 1) และหลักหมื่น (2+9+1=12 ทด 1)"
+            },
+            {
+                question: "พิจารณาข้อความ: 678,000 + [ ] = 999,000 ตัวเลขในช่องว่าง [ ] มีค่าเท่าใด",
+                options: ["311,000", "320,000", "321,000", "421,000"],
+                correctIndex: 2,
+                hint: "ใช้การหาตัวเลขที่ขาดหายไป โดยการนำ 999,000 ตั้ง แล้วลบออกด้วย 678,000",
+                rational: "คิดวิเคราะห์: จากความสัมพันธ์ การหาตัวบวก = ผลบวก - ตัวตั้ง\n  999,000 - 678,000\n= 321,000\nเมื่อตรวจคำตอบ: 678,000 + 321,000 = 999,000 ถูกต้อง"
+            },
+            {
+                question: "หาผลรวมของสามจำนวนต่อไปนี้: 150,000 + 250,000 + 350,000",
+                options: ["650,000", "700,000", "750,000", "800,000"],
+                correctIndex: 2,
+                hint: "ลองจับคู่บวกสองตัวแรกก่อน จะได้ 400,000 แล้วจึงนำมาบวกกับจำนวนที่สาม",
+                rational: "คิดวิเคราะห์:\nขั้นที่ 1: 150,000 + 250,000 = 400,000\nขั้นที่ 2: 400,000 + 350,000 = 750,000"
+            },
+            {
+                question: "วันเสาร์มีผู้เข้าชมสวนสนุก 245,600 คน วันอาทิตย์มีผู้เข้าชมมากกว่าวันเสาร์ 35,400 คน รวมสองวันมีผู้เข้าชมสวนสนุกกี่คน",
+                options: ["526,600 คน", "281,000 คน", "491,200 คน", "525,600 คน"],
+                correctIndex: 0,
+                hint: "ขั้นแรก หาผู้เข้าชมวันอาทิตย์ก่อน (บวกเพิ่มจากวันเสาร์) จากนั้นนำจำนวนวันเสาร์และวันอาทิตย์มารวมกัน",
+                rational: "คิดวิเคราะห์:\n- วันเสาร์ = 245,600 คน\n- วันอาทิตย์ = 245,600 + 35,400 = 281,000 คน\n- รวมสองวัน = 245,600 + 281,000 = 526,600 คน"
+            },
+            {
+                question: "ค่าประมาณใกล้เคียงจำนวนเต็มแสนของผลรวม 412,000 + 389,000 มีค่าเท่าใด",
+                options: ["700,000", "800,000", "801,000", "900,000"],
+                correctIndex: 1,
+                hint: "บวกเลขทั้งสองตัวจริงออกมาก่อน จากนั้นพิจารณาปัดเศษให้ใกล้เคียงหลักแสน",
+                rational: "คิดวิเคราะห์:\nผลบวกจริง: 412,000 + 389,000 = 801,000\nเมื่อประมาณค่าเป็นจำนวนเต็มแสนของ 801,000 ให้ดูหลักหมื่นคือ 0 จึงปัดลงเหลือ 800,000"
+            },
+            {
+                question: "ถ้าต้องการบวกเลขเพื่อให้ได้คำตอบเท่ากับ 1,000,000 จะต้องนำ 650,000 ไปบวกกับจำนวนในข้อใด",
+                options: ["350,000", "450,000", "250,000", "300,000"],
+                correctIndex: 0,
+                hint: "คิดย้อนกลับ นำเป้าหมาย 1,000,000 เป็นตัวตั้ง แล้วหักออกด้วย 650,000",
+                rational: "คิดวิเคราะห์: ความสัมพันธ์การบวกและการลบ:\n  1,000,000 - 650,000\n= 350,000\nตรวจคำตอบ: 650,000 + 350,000 = 1,000,000 พอดี"
+            },
+            {
+                question: "จังหวัด A มีประชากร 489,200 คน จังหวัด B มีประชากร 510,800 คน รวมประชากรสองจังหวัดมีกี่คน",
+                options: ["990,000 คน", "1,000,000 คน", "1,000,100 คน", "999,000 คน"],
+                correctIndex: 1,
+                hint: "ตั้งหลักให้ตรงระวังเลขทด 489,200 บวกกับ 510,800 มีจุดทดเพียบเลยนะจ๊ะ",
+                rational: "คิดวิเคราะห์:\n  489,200\n+ 510,800\n------------\n= 1,000,000 คนพอดี! ยินดีด้วยคุณผ่านด่านบอสสุดท้ายแล้ว!"
+            }
+        ];
+
+        /* -----------------------------------------
+           2. STATE & CONFIGURATION
+           ----------------------------------------- */
+        let state = {
+            studentName: "",
+            playerName: "🛡️ อัศวินผู้กล้า",
+            playerAvatar: "⚔️",
+            currentQuestionIdx: 0,
+            hearts: 3,
+            maxHearts: 5, // เพิ่มเป็นสูงสุด 5 ดวงเพื่อรองรับรางวัลโบนัสหัวใจ
+            answersRecord: [], // Array tracking if user answered correctly
+            numeralType: 'arabic' // 'arabic' or 'thai'
+        };
+
+        // Arabic to Thai numeral dictionary
+        const ARABIC_TO_THAI = {
+            '0':'๐', '1':'๑', '2':'๒', '3':'๓', '4':'๔',
+            '5':'๕', '6':'๖', '7':'๗', '8':'๘', '9':'๙'
+        };
+
+        // Utility: Translate numbers in text to Thai if state is set to 'thai'
+        function formatNumberStyle(text) {
+            if (typeof text !== 'string') text = String(text);
+            if (state.numeralType === 'thai') {
+                return text.replace(/[0-9]/g, m => ARABIC_TO_THAI[m]);
+            }
+            return text;
+        }
+
+        function toggleNumeralStyle() {
+            state.numeralType = (state.numeralType === 'arabic') ? 'thai' : 'arabic';
+            const btn = document.getElementById('btn-numeral');
+            
+            if (state.numeralType === 'thai') {
+                btn.innerHTML = '🇹🇭 เลขไทย: เปิด';
+                btn.classList.replace('bg-indigo-800', 'bg-emerald-600');
+            } else {
+                btn.innerHTML = '🇹🇭 เลขไทย: ปิด';
+                btn.classList.replace('bg-emerald-600', 'bg-indigo-800');
+            }
+
+            // Refresh current UI rendering elements to match selected style
+            if (document.getElementById('screen-game').classList.contains('hidden') === false) {
+                updateHeartsUI();
+                loadQuestion();
+            }
+        }
+
+        /* -----------------------------------------
+           3. AUDIO SYNTHESIZER (Web Audio API)
+           ----------------------------------------- */
+        let audioContext = null;
+        let isMuted = false;
+
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (isMuted) return;
+            initAudio();
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+
+            const now = audioContext.currentTime;
+
+            if (type === 'correct') {
+                // Happy cheerful major chord
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                osc.frequency.setValueAtTime(1046.50, now + 0.3); // C6
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            } else if (type === 'wrong') {
+                // Sad falling buzz
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.linearRampToValueAtTime(120, now + 0.4);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+                osc.start(now);
+                osc.stop(now + 0.45);
+            } else if (type === 'victory') {
+                // Final triumph sound
+                const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98, 2093.00];
+                notes.forEach((freq, idx) => {
+                    const o = audioContext.createOscillator();
+                    const g = audioContext.createGain();
+                    o.connect(g);
+                    g.connect(audioContext.destination);
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(freq, now + idx * 0.1);
+                    g.gain.setValueAtTime(0.2, now + idx * 0.1);
+                    g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.1 + 0.4);
+                    o.start(now + idx * 0.1);
+                    o.stop(now + idx * 0.1 + 0.4);
+                });
+            } else if (type === 'gameover') {
+                // Game over melody
+                const notes = [392.00, 349.23, 311.13, 261.63];
+                notes.forEach((freq, idx) => {
+                    const o = audioContext.createOscillator();
+                    const g = audioContext.createGain();
+                    o.connect(g);
+                    g.connect(audioContext.destination);
+                    o.type = 'sawtooth';
+                    o.frequency.setValueAtTime(freq, now + idx * 0.25);
+                    g.gain.setValueAtTime(0.25, now + idx * 0.25);
+                    g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.25 + 0.35);
+                    o.start(now + idx * 0.25);
+                    o.stop(now + idx * 0.25 + 0.35);
+                });
+            }
+        }
+
+        function toggleMusic() {
+            isMuted = !isMuted;
+            const btn = document.getElementById('btn-sound');
+            if (isMuted) {
+                btn.innerHTML = '🔇 ปิดเสียงคำสั่ง';
+                btn.classList.replace('bg-purple-800', 'bg-gray-600');
+            } else {
+                btn.innerHTML = '🔊 เสียงคำสั่ง';
+                btn.classList.replace('bg-gray-600', 'bg-purple-800');
+                initAudio();
+            }
+        }
+
+        /* -----------------------------------------
+           4. INTERACTIVE SCRATCHPAD CANVAS
+           ----------------------------------------- */
+        const canvas = document.getElementById('scratchpad-canvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let currentTool = 'draw'; // 'draw' or 'erase'
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            drawNotebookGrid();
+        }
+
+        function drawNotebookGrid() {
+            ctx.strokeStyle = 'rgba(79, 70, 229, 0.15)';
+            ctx.lineWidth = 1;
+            
+            // Vertical grid lines
+            for (let x = 20; x < canvas.width; x += 20) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            // Horizontal grid lines
+            for (let y = 20; y < canvas.height; y += 20) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+        }
+
+        // Mouse & Touch Interaction Events
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseleave', stopDrawing);
+
+        canvas.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent('mousedown', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+            e.preventDefault();
+        }, { passive: false });
+
+        canvas.addEventListener('touchmove', (e) => {
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent('mousemove', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+            e.preventDefault();
+        }, { passive: false });
+
+        canvas.addEventListener('touchend', () => {
+            const mouseEvent = new MouseEvent('mouseup', {});
+            canvas.dispatchEvent(mouseEvent);
+        }, { passive: false });
+
+        function getMousePos(evt) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: (evt.clientX - rect.left) * (canvas.width / rect.width),
+                y: (evt.clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const pos = getMousePos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const pos = getMousePos(e);
+
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            if (currentTool === 'draw') {
+                ctx.strokeStyle = '#34d399'; // Bright mint green chalk
+                ctx.lineWidth = 3;
+                ctx.globalCompositeOperation = 'source-over';
+            } else {
+                ctx.lineWidth = 25;
+                ctx.globalCompositeOperation = 'destination-out'; // Eraser mode
+            }
+
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        function setScratchTool(tool) {
+            currentTool = tool;
+            document.getElementById('tool-draw').classList.toggle('border-2', tool === 'draw');
+            document.getElementById('tool-draw').classList.toggle('border-white', tool === 'draw');
+            document.getElementById('tool-erase').classList.toggle('border-2', tool === 'erase');
+            document.getElementById('tool-erase').classList.toggle('border-white', tool === 'erase');
+        }
+
+        function clearScratchpad() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawNotebookGrid();
+        }
+
+        /* -----------------------------------------
+           5. GAME STATE & SCREEN NAVIGATION
+           ----------------------------------------- */
+        function selectCharacter(type, name) {
+            state.playerName = name;
+            if (type === 'knight') state.playerAvatar = "⚔️";
+            if (type === 'wizard') state.playerAvatar = "🧙";
+            if (type === 'unicorn') state.playerAvatar = "🦄";
+
+            ['char-knight', 'char-wizard', 'char-unicorn'].forEach(id => {
+                const card = document.getElementById(id);
+                card.classList.remove('border-purple-500', 'bg-purple-900/60');
+                card.classList.add('border-transparent', 'bg-purple-950/40');
+            });
+            
+            const selectedCard = document.getElementById(`char-${type}`);
+            selectedCard.classList.remove('border-transparent', 'bg-purple-950/40');
+            selectedCard.classList.add('border-purple-500', 'bg-purple-900/60');
+
+            initAudio();
+        }
+
+        function buildMapTrack() {
+            const mapNodesContainer = document.getElementById('map-nodes');
+            mapNodesContainer.innerHTML = '';
+            for (let i = 0; i < QUESTIONS_DB.length; i++) {
+                const node = document.createElement('div');
+                node.id = `node-${i}`;
+                node.className = "w-6 h-6 md:w-8 md:h-8 rounded-full border border-purple-500 flex items-center justify-center text-xs font-bold transition-all bg-purple-950/80 text-purple-400 flex-shrink-0 cursor-pointer";
+                node.innerText = formatNumberStyle(i + 1);
+                node.onclick = () => {
+                    // Users can visit answered questions or active question
+                    if (i <= state.answersRecord.length) {
+                        state.currentQuestionIdx = i;
+                        loadQuestion();
+                    }
+                };
+                mapNodesContainer.appendChild(node);
+            }
+        }
+
+        function updateHeartsUI() {
+            const container = document.getElementById('hearts-container');
+            const max = state.maxHearts || 5;
+            container.innerHTML = '❤️'.repeat(state.hearts) + '🖤'.repeat(max - state.hearts);
+        }
+
+        function updateMapTrackUI() {
+            for (let i = 0; i < QUESTIONS_DB.length; i++) {
+                const node = document.getElementById(`node-${i}`);
+                if (!node) continue;
+                
+                // Reset classes to base
+                node.className = "w-6 h-6 md:w-8 md:h-8 rounded-full border flex items-center justify-center text-xs font-bold transition-all flex-shrink-0 cursor-pointer";
+                
+                if (i === state.currentQuestionIdx) {
+                    // Active question node
+                    node.classList.add("border-amber-400", "bg-amber-500/20", "text-amber-300", "active-node");
+                } else if (state.answersRecord[i] === true) {
+                    // Answered correctly
+                    node.classList.add("border-emerald-500", "bg-emerald-500/30", "text-emerald-400");
+                } else if (state.answersRecord[i] === false) {
+                    // Answered incorrectly
+                    node.classList.add("border-rose-500", "bg-rose-500/30", "text-rose-400");
+                } else {
+                    // Locked/Unvisited
+                    node.classList.add("border-purple-500/30", "bg-purple-950/40", "text-purple-400/50");
+                }
+            }
+        }
+
+        function startGame() {
+            // Get student name from input
+            const nameInput = document.getElementById('student-name-input').value.trim();
+            const errorMsg = document.getElementById('name-error-msg');
+
+            if (!nameInput) {
+                errorMsg.classList.remove('hidden');
+                return;
+            } else {
+                errorMsg.classList.add('hidden');
+            }
+
+            state.studentName = nameInput;
+            initAudio();
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+
+            // Apply select profiles with student name and character class
+            document.getElementById('player-name').innerText = `${state.studentName} (${state.playerName})`;
+            document.getElementById('player-avatar').innerText = state.playerAvatar;
+
+            state.currentQuestionIdx = 0;
+            state.hearts = 3;
+            state.maxHearts = 5; // Reset maximum HP to 5
+            state.answersRecord = [];
+
+            buildMapTrack();
+            updateHeartsUI();
+            loadQuestion();
+
+            // Set delay for canvas rendering sizes
+            setTimeout(resizeCanvas, 150);
+        }
+
+        function loadQuestion() {
+            updateMapTrackUI();
+            clearScratchpad();
+            const currentQ = QUESTIONS_DB[state.currentQuestionIdx];
+            
+            document.getElementById('current-question-num').innerText = formatNumberStyle(state.currentQuestionIdx + 1);
+            document.getElementById('question-text').innerText = formatNumberStyle(currentQ.question);
+
+            // Translate header label if needed
+            document.getElementById('label-grade').innerText = formatNumberStyle("โจทย์คณิตศาสตร์ระดับ ป.4");
+            document.getElementById('canvas-hint').innerText = formatNumberStyle("เขียนสูตรทดบนนี้ด้วยเมาส์หรือสัมผัสหน้าจอได้เลย!");
+
+            // Generate options
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            currentQ.options.forEach((optionText, idx) => {
+                const btn = document.createElement('button');
+                btn.onclick = () => selectAnswer(idx);
+                btn.className = "w-full py-3.5 px-5 bg-purple-950/60 hover:bg-purple-900/80 border border-purple-500/30 hover:border-purple-400 text-left rounded-2xl font-bold transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-md flex items-center gap-3";
+                
+                const labels = ['A', 'B', 'C', 'D'];
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-full bg-indigo-900 flex items-center justify-center text-indigo-300 border border-indigo-500/30 text-sm font-semibold">${labels[idx]}</span>
+                    <span class="text-base md:text-lg text-white font-semibold">${formatNumberStyle(optionText)}</span>
+                `;
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(userIndex) {
+            const currentQ = QUESTIONS_DB[state.currentQuestionIdx];
+            const isCorrect = userIndex === currentQ.correctIndex;
+            
+            const modal = document.getElementById('modal-feedback');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackRational = document.getElementById('feedback-rational');
+            const actionBtn = document.getElementById('btn-feedback-action');
+
+            state.answersRecord[state.currentQuestionIdx] = isCorrect;
+
+            let rewardText = "";
+            const currentLevelNum = state.currentQuestionIdx + 1;
+
+            if (isCorrect) {
+                playSound('correct');
+                feedbackIcon.innerText = "🎉";
+                feedbackTitle.innerText = "คำตอบถูกต้อง!";
+                feedbackTitle.className = "text-3xl font-extrabold tracking-wide text-emerald-400 neon-text-green";
+                
+                // ระบบรางวัลโบนัสหัวใจด่าน 5, 10, 15
+                if (currentLevelNum === 5 || currentLevelNum === 10 || currentLevelNum === 15) {
+                    const oldHearts = state.hearts;
+                    state.hearts = Math.min(state.hearts + 2, state.maxHearts);
+                    const added = state.hearts - oldHearts;
+                    rewardText = `\n\n🎁 **[รางวัลผู้กล้า!]** คุณได้ผ่านด่านสำคัญที่ ${currentLevelNum} สำเร็จ! รับพรแห่งมหานครฟื้นฟูพลังชีวิตเพิ่มขึ้น 2 ดวง! ❤️❤️ (ฟื้นฟูไป ${added} ดวง)`;
+                    updateHeartsUI();
+                }
+                
+                feedbackRational.innerText = formatNumberStyle(currentQ.rational + rewardText);
+                actionBtn.innerText = formatNumberStyle("ก้าวไปด่านต่อไป 🚀");
+                actionBtn.className = "w-full py-4 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-purple-950 text-lg font-bold rounded-2xl shadow-xl transition-all active:scale-95";
+            } else {
+                playSound('wrong');
+                state.hearts--;
+                updateHeartsUI();
+                
+                feedbackIcon.innerText = "💥";
+                feedbackTitle.innerText = "คำตอบยังไม่ถูกนะ";
+                feedbackTitle.className = "text-3xl font-extrabold tracking-wide text-rose-500";
+                
+                // ระบบรางวัลโบนัสช่วยชีวิตด่าน 5, 10, 15 แม้ตอบผิดแต่ก็ถือว่าผ่านด่านมาได้
+                if (state.hearts > 0 && (currentLevelNum === 5 || currentLevelNum === 10 || currentLevelNum === 15)) {
+                    const oldHearts = state.hearts;
+                    state.hearts = Math.min(state.hearts + 2, state.maxHearts);
+                    const added = state.hearts - oldHearts;
+                    rewardText = `\n\n🎁 **[พรช่วยเหลือพิเศษ!]** แม้คุณจะตอบผิดในข้อนี้ แต่คุณได้ก้าวผ่านด่านสำคัญที่ ${currentLevelNum} แล้ว! รับหัวใจช่วยเหลือเพิ่มอีก 2 ดวง! ❤️❤️ (ฟื้นฟูไป ${added} ดวง)`;
+                    updateHeartsUI();
+                }
+                
+                // Show corrected info
+                const correctOptionText = currentQ.options[currentQ.correctIndex];
+                feedbackRational.innerText = formatNumberStyle(`คำตอบที่ถูกต้องคือ: ${correctOptionText}\n\n${currentQ.rational}${rewardText}`);
+                
+                if (state.hearts <= 0) {
+                    actionBtn.innerText = formatNumberStyle("ดูบทสรุปความกล้าหาญ 💀");
+                    actionBtn.className = "w-full py-4 bg-gradient-to-r from-red-500 to-rose-600 text-white text-lg font-bold rounded-2xl shadow-xl transition-all active:scale-95";
+                } else {
+                    actionBtn.innerText = formatNumberStyle("เตรียมตัวลุยด่านต่อไป 💪");
+                    actionBtn.className = "w-full py-4 bg-gradient-to-r from-amber-400 to-orange-500 text-purple-950 text-lg font-bold rounded-2xl shadow-xl transition-all active:scale-95";
+                }
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('modal-feedback').classList.add('hidden');
+
+            if (state.hearts <= 0) {
+                endGame(false);
+                return;
+            }
+
+            state.currentQuestionIdx++;
+            if (state.currentQuestionIdx >= QUESTIONS_DB.length) {
+                endGame(true);
+            } else {
+                loadQuestion();
+            }
+        }
+
+        function showHint() {
+            const currentQ = QUESTIONS_DB[state.currentQuestionIdx];
+            document.getElementById('hint-text').innerText = formatNumberStyle(currentQ.hint);
+            document.getElementById('modal-hint').classList.remove('hidden');
+        }
+
+        function closeHint() {
+            document.getElementById('modal-hint').classList.add('hidden');
+        }
+
+        function endGame(isVictory) {
+            document.getElementById('screen-game').classList.add('hidden');
+            
+            // Calculate actual correct counts
+            const correctCount = state.answersRecord.filter(x => x === true).length;
+
+            if (isVictory) {
+                playSound('victory');
+                document.getElementById('screen-victory').classList.remove('hidden');
+                
+                // อัปเดตข้อมูลเกียรติบัตรชัยชนะ ด้วยชื่อของนักเรียนและฮีโร่
+                document.getElementById('victory-student-title').innerText = formatNumberStyle(`ยินดีต้อนรับ "ท่านผู้กล้า ${state.studentName}"`);
+                document.getElementById('victory-title').innerText = formatNumberStyle(`สุดยอดผู้พิชิตดินแดนแสนล้าน (${state.playerName})`);
+                document.getElementById('victory-sub').innerText = formatNumberStyle("คุณได้แสดงทักษะการคำนวณอันยอดเยี่ยมและผ่านด่านครบทั้ง ๒๐ ด่าน ปลดล็อกประตูมหานคร ๑,๐๐๐,๐๐๐ ได้สำเร็จบริบูรณ์!");
+                
+                document.getElementById('finish-correct').innerText = `${formatNumberStyle(correctCount)}/${formatNumberStyle(QUESTIONS_DB.length)}`;
+                
+                const heartIndicator = document.getElementById('finish-hearts');
+                const max = state.maxHearts || 5;
+                heartIndicator.innerHTML = '❤️'.repeat(state.hearts) + '🖤'.repeat(max - state.hearts);
+
+                // Star Rating
+                const starRating = document.getElementById('stars-container');
+                if (state.hearts >= 4) {
+                    starRating.innerHTML = '⭐⭐⭐⭐⭐';
+                } else if (state.hearts === 3) {
+                    starRating.innerHTML = '⭐⭐⭐⭐';
+                } else if (state.hearts === 2) {
+                    starRating.innerHTML = '⭐⭐⭐';
+                } else {
+                    starRating.innerHTML = '⭐⭐';
+                }
+            } else {
+                playSound('gameover');
+                document.getElementById('screen-gameover').classList.remove('hidden');
+                
+                // Show real-time correct statistics on GameOver screen as requested!
+                document.getElementById('gameover-correct').innerText = `${formatNumberStyle(correctCount)}/${formatNumberStyle(QUESTIONS_DB.length)}`;
+                document.getElementById('gameover-reached').innerText = `${formatNumberStyle(state.currentQuestionIdx + 1)}/${formatNumberStyle(QUESTIONS_DB.length)}`;
+            }
+        }
+
+        function restartGame() {
+            // Reset input name
+            document.getElementById('student-name-input').value = "";
+            document.getElementById('screen-victory').classList.add('hidden');
+            document.getElementById('screen-gameover').classList.add('hidden');
+            document.getElementById('screen-start').classList.remove('hidden');
+        }
+
+        // Layout responsive handler
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('orientationchange', () => {
+            setTimeout(resizeCanvas, 300);
+        });
+
+        window.onload = function() {
+            resizeCanvas();
+        }
+    </script>
+</body>
+</html>
